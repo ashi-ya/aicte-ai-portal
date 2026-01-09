@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register | AICTE Smart Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 flex items-center justify-center min-h-screen font-sans">
+
+  <div class="bg-white/80 backdrop-blur-xl rounded-2xl shadow-xl p-10 w-full max-w-md border border-indigo-200">
+    <div class="text-center mb-6">
+      <h2 class="text-3xl font-extrabold text-indigo-700">Create Your Account</h2>
+      <p class="text-sm text-gray-600 mt-1">Join the AI-powered approval journey</p>
+    </div>
+
+    <form id="register-form" class="space-y-4">
+      <input type="text" name="name" placeholder="Full Name" class="w-full p-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-indigo-400 outline-none" required>
+      <input type="email" name="email" placeholder="Email" class="w-full p-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-indigo-400 outline-none" required>
+      <input type="password" name="password" placeholder="Password" class="w-full p-3 rounded-md border border-gray-300 focus:ring-2 focus:ring-indigo-400 outline-none" required>
+      
+      <button type="submit" class="w-full bg-indigo-500 text-white font-semibold py-3 rounded-md hover:bg-indigo-400 transition">
+        Register Now
+      </button>
+      <p id="register-msg" class="text-center text-sm text-red-600 mt-2"></p>
+    </form>
+
+    <p class="mt-6 text-sm text-center text-slate-600">
+      Already have an account?
+      <a href="login.html" class="text-indigo-600 hover:underline font-medium">Login here</a>
+    </p>
+  </div>
+
+  <script>
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const name = formData.get('name');
+      const email = formData.get('email');
+      const password = formData.get('password');
+      const msg = document.getElementById('register-msg');
+
+      try {
+        const res = await fetch('http://localhost:5000/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password })
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+          window.location.href = 'login.html';
+        } else {
+          msg.textContent = data.error || data.message;
+        }
+      } catch (err) {
+        msg.textContent = 'Network error.';
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI-Supported AICTE Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Header -->
+  <header class="bg-indigo-700 text-white px-6 py-4 flex justify-between items-center shadow-md">
+    <h1 class="text-xl font-bold">AI-Supported AICTE Administration</h1>
+    <nav class="text-sm space-x-4">
+      <span>Welcome, <strong>ADMIN</strong></span>
+      <a href="index.html" class="hover:underline">View Site</a>
+      <a href="change-password.html" class="hover:underline">Change Password</a>
+      <a href="login.html" class="hover:underline">Log Out</a>
+    </nav>
+  </header>
+
+  <!-- Success Banner -->
+  <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 text-sm">
+    ✅ Logged in successfully
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex p-6">
+    
+    <!-- Sidebar -->
+    <aside class="w-72 bg-white shadow rounded-lg border border-gray-200 p-4 mr-6">
+      <section class="mb-6">
+        <h2 class="text-sm font-semibold text-indigo-700 mb-2">📁 APPLIC</h2>
+        <ul class="space-y-2 text-sm">
+          <li class="flex justify-between items-center hover:bg-gray-50 p-2 rounded">
+            <span>Document Uploads</span>
+            <span>
+              <a href="upload.html" class="text-green-600 font-semibold hover:underline">+ Add</a> /
+              <a href="upload_list.html" class="text-gray-500 hover:underline">✎ Change</a>
+            </span>
+          </li>
+          <li class="flex justify-between items-center hover:bg-gray-50 p-2 rounded">
+            <span>Institutions</span>
+            <span>
+              <a href="institution_form.html" class="text-green-600 font-semibold hover:underline">+ Add</a> /
+              <a href="institution_list.html" class="text-gray-500 hover:underline">✎ Change</a>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-sm font-semibold text-indigo-700 mb-2">🔐 AUTHENTICATION</h2>
+        <ul class="space-y-2 text-sm">
+          <li class="flex justify-between items-center hover:bg-gray-50 p-2 rounded">
+            <span>Groups</span>
+            <span>
+              <a href="groups_add.html" class="text-green-600 font-semibold hover:underline">+ Add</a> /
+              <a href="groups_list.html" class="text-gray-500 hover:underline">✎ Change</a>
+            </span>
+          </li>
+          <li class="flex justify-between items-center hover:bg-gray-50 p-2 rounded">
+            <span>Users</span>
+            <span>
+              <a href="users_add.html" class="text-green-600 font-semibold hover:underline">+ Add</a> /
+              <a href="users_list.html" class="text-gray-500 hover:underline">✎ Change</a>
+            </span>
+          </li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- Right Content -->
+    <main class="flex-1">
+      <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
+        <h2 class="text-lg font-semibold text-gray-700 mb-4">📌 Recent Actions</h2>
+        <p class="text-sm text-gray-600 mb-2 font-medium">My Actions:</p>
+        <ul class="list-disc pl-5 text-sm text-indigo-700 space-y-1">
+          <li>
+            <a href="institution_list.html" class="hover:underline">✎ Institution object (3)</a>
+          </li>
+        </ul>
+      </div>
+    </main>
+
+  </div>
+</body>
+</html>

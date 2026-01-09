@@ -1,0 +1,107 @@
+<!-- Final updated dashboard.html with AI Validation display -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - AICTE Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+  <header class="bg-blue-700 text-white p-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl font-bold">AICTE Document Verification </h1>
+    <button id="logout-btn" class="bg-red-600 px-4 py-2 rounded hover:bg-red-700">Logout</button>
+  </header>
+
+  <main class="flex-grow max-w-5xl mx-auto p-6">
+    <h2 class="text-2xl font-semibold mb-6">Your Uploaded Documents</h2>
+    <button id="upload-btn" class="mb-6 bg-blue-600 text-white px-6 py-3 rounded hover:bg-blue-700">
+      Upload New Document
+    </button>
+
+    <div id="documents-list" class="space-y-4"></div>
+    <p id="no-docs-msg" class="text-gray-500 text-center mt-12 hidden">No documents uploaded yet.</p>
+  </main>
+
+  <script>
+    const token = localStorage.getItem('token');
+    if (!token) {
+      alert('Please login first.');
+      window.location.href = 'login.html';
+    }
+
+    const docsListEl = document.getElementById('documents-list');
+    const noDocsMsg = document.getElementById('no-docs-msg');
+    const uploadBtn = document.getElementById('upload-btn');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    async function fetchDocuments() {
+      try {
+        const res = await fetch('http://localhost:5000/api/user/documents', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!res.ok) throw new Error('Failed to fetch documents');
+
+        const data = await res.json();
+
+        if (!data.documents || data.documents.length === 0) {
+          noDocsMsg.classList.remove('hidden');
+          docsListEl.innerHTML = '';
+          return;
+        }
+
+        noDocsMsg.classList.add('hidden');
+        docsListEl.innerHTML = '';
+
+        data.documents.forEach(doc => {
+          const date = new Date(doc.createdAt).toLocaleString();
+
+          let validationStatusHtml = '';
+          if (doc.validationStatus === 'Valid') {
+            validationStatusHtml = `<span class="text-green-600 font-semibold">✅ Valid</span>`;
+          } else if (doc.validationStatus === 'Invalid') {
+            validationStatusHtml = `<span class="text-red-600 font-semibold">❌ Invalid</span>`;
+          } else {
+            validationStatusHtml = `<span class="text-gray-500 font-semibold">⚠️ Not validated</span>`;
+          }
+
+          let errorList = '';
+          if (doc.validationErrors && doc.validationErrors.length > 0) {
+            errorList = '<ul class="text-red-500 text-sm list-disc ml-5 mt-1">' +
+              doc.validationErrors.map(e => `<li>${e}</li>`).join('') +
+              '</ul>';
+          }
+
+          docsListEl.innerHTML += `
+            <div class="p-4 border rounded shadow-sm bg-white">
+              <h3 class="font-semibold text-lg">${doc.originalName || 'Untitled Document'}</h3>
+              <p class="text-sm text-gray-600">Uploaded on: ${date}</p>
+              <p class="mt-2">🧠 AI Validation: ${validationStatusHtml}</p>
+              ${errorList}
+              <details class="mt-2">
+                <summary class="cursor-pointer text-blue-600">📃 Extracted Text Preview</summary>
+                <p class="mt-1 whitespace-pre-wrap text-sm">${doc.extractedText ? doc.extractedText.slice(0, 500) + (doc.extractedText.length > 500 ? '...' : '') : 'No text extracted.'}</p>
+              </details>
+            </div>
+          `;
+        });
+
+      } catch (error) {
+        console.error(error);
+        alert('Error loading documents. Please try again.');
+      }
+    }
+
+    fetchDocuments();
+
+    uploadBtn.addEventListener('click', () => {
+      window.location.href = 'upload.html';
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('token');
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

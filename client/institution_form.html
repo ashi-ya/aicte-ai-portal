@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AICTE Admin Portal</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background-color: #f4f6f9;
+    }
+
+    .admin-wrapper {
+      display: flex;
+      height: 100vh;
+    }
+
+    .sidebar {
+      width: 270px;
+      background-color: #003c71;
+      color: #fff;
+      padding: 1.5rem;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+    }
+
+    .sidebar h4 {
+      margin-top: 2rem;
+      margin-bottom: 0.5rem;
+      font-size: 13px;
+      text-transform: uppercase;
+      color: #aad4ff;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar li {
+      padding: 8px 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .sidebar li:hover {
+      background-color: #005293;
+    }
+
+    .add-link {
+      color: #8aff8a;
+    }
+
+    .main-content {
+      flex: 1;
+      background-color: #fff;
+      padding: 2rem 3rem;
+      overflow-y: auto;
+    }
+
+    .header {
+      text-align: right;
+      font-size: 14px;
+      margin-bottom: 1.5rem;
+    }
+
+    .header span strong {
+      color: #003c71;
+    }
+
+    .header a {
+      margin-left: 10px;
+      color: #0056b3;
+      text-decoration: none;
+    }
+
+    .header a:hover {
+      text-decoration: underline;
+    }
+
+    .content h1 {
+      font-size: 24px;
+      color: #003c71;
+      margin-bottom: 0.5rem;
+    }
+
+    .content h2 {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 1.5rem;
+    }
+
+    .institution-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .institution-form label {
+      font-weight: 600;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .institution-form input,
+    .institution-form select,
+    .institution-form textarea {
+      padding: 0.5rem;
+      margin-top: 5px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .institution-form textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon {
+      cursor: pointer;
+    }
+
+    small {
+      color: #888;
+      font-size: 12px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .button-group button {
+      padding: 0.6rem 1.2rem;
+      font-size: 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .save {
+      background-color: #003c71;
+      color: white;
+    }
+
+    .secondary {
+      background-color: #2980b9;
+      color: white;
+    }
+
+    .delete {
+      background-color: #e74c3c;
+      color: white;
+      margin-left: auto;
+    }
+
+    .button-group button:hover {
+      opacity: 0.85;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="admin-wrapper">
+    <aside class="sidebar">
+      <h2>AICTE Admin Portal</h2>
+      <div>
+        <h4>Applications</h4>
+        <ul>
+          <li>Document uploads <span class="add-link">+ Add</span></li>
+          <li>Institutions <span class="add-link">+ Add</span></li>
+        </ul>
+        <h4>Authorization</h4>
+        <ul>
+          <li>Groups <span class="add-link">+ Add</span></li>
+          <li>Users <span class="add-link">+ Add</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <span>Welcome, <strong>Admin</strong></span>
+        <a href="#">View site</a> /
+        <a href="#">Change password</a> /
+        <a href="#">Logout</a>
+      </header>
+
+      <section class="content">
+        <h1>Institution Form</h1>
+        <h2>AI-supported Accreditation Entry</h2>
+
+        <form class="institution-form" id="institutionForm">
+          <label>User:
+            <div class="input-group">
+              <select><option>admin</option></select>
+              <span class="icon">✎</span>
+              <span class="icon">➕</span>
+              <span class="icon">👁️</span>
+            </div>
+          </label>
+
+          <label>Current application number:<input type="text" value="125" /></label>
+          <label>Academic year:<input type="text" value="2024-2025" /></label>
+          <label>Application opened date:<input type="date" value="2023-11-11" /><small>Note: You're ahead of server time</small></label>
+          <label>Title:<input type="text" value="AICTE" /></label>
+          <label>First name:<input type="text" value="A" /></label>
+          <label>Middle name:<input type="text" value="AA" /></label>
+          <label>Last name:<input type="text" value="A" /></label>
+          <label>Address:<textarea>AA</textarea></label>
+          <label>Designation:<input type="text" value="Principal" /></label>
+          <label>State:<input type="text" value="Tamil Nadu" /></label>
+          <label>Town/City/Village:<input type="text" value="Chennai" /></label>
+          <label>Postal Code:<input type="text" value="600044" /></label>
+          <label>STD Code:<input type="text" value="600044" /></label>
+          <label>Landline Number:<input type="text" value="600045" /></label>
+          <label>Apply new ODL:<select><option selected>Yes</option><option>No</option></select></label>
+          <label>Parent Application ID:<input type="text" value="1234" /></label>
+          <label>Existing Institute:<select><option selected>No</option><option>Yes</option></select></label>
+          <label>Land Details:<input type="text" value="255" /></label>
+          <label>Building Details:<textarea>866</textarea></label>
+
+          <!-- Financial -->
+          <label>Total TER Charges:<input type="number" id="totalCharges" value="25000" /></label>
+          <label>Total Amount Paid:<input type="number" id="amountPaid" value="15000" /></label>
+          <label>Late Fee:<input type="number" id="lateFee" value="0" /></label>
+          <label>Balance Amount:<input type="number" id="balanceAmount" value="20000" readonly /></label>
+
+          <div class="button-group">
+            <button type="submit" class="save">SAVE</button>
+            <button type="button" class="secondary" id="saveAddAnother">Save and Add Another</button>
+            <button type="button" class="secondary" id="saveContinue">Save and Continue</button>
+            <button type="button" class="delete" id="deleteBtn">Delete</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const totalCharges = document.getElementById('totalCharges');
+    const amountPaid = document.getElementById('amountPaid');
+    const lateFee = document.getElementById('lateFee');
+    const balanceAmount = document.getElementById('balanceAmount');
+
+    function calculateBalance() {
+      const total = parseFloat(totalCharges.value) || 0;
+      const paid = parseFloat(amountPaid.value) || 0;
+      const fee = parseFloat(lateFee.value) || 0;
+      const balance = total - paid + fee;
+      balanceAmount.value = balance > 0 ? balance : 0;
+    }
+
+    totalCharges.addEventListener('input', calculateBalance);
+    amountPaid.addEventListener('input', calculateBalance);
+    lateFee.addEventListener('input', calculateBalance);
+
+    document.getElementById("institutionForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      calculateBalance();
+      alert("✅ Form submitted successfully!");
+    });
+
+    document.getElementById("saveAddAnother").addEventListener("click", function() {
+      calculateBalance();
+      alert("✔️ Form saved. Ready for next.");
+      document.getElementById("institutionForm").reset();
+      balanceAmount.value = "";
+    });
+
+    document.getElementById("saveContinue").addEventListener("click", function() {
+      calculateBalance();
+      alert("💾 Saved. Continue editing.");
+    });
+
+    document.getElementById("deleteBtn").addEventListener("click", function() {
+      if (confirm("❗ Are you sure you want to delete this record?")) {
+        alert("🗑️ Record deleted.");
+        document.getElementById("institutionForm").reset();
+        balanceAmount.value = "";
+      }
+    });
+
+    calculateBalance();
+  </script>
+</body>
+</html>

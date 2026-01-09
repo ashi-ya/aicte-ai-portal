@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Institutional Details</title>
+  <style>
+    /* Reset & base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+    }
+    form {
+      background-color: #fff;
+      padding: 2rem 2.5rem;
+      border-radius: 8px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      max-width: 480px;
+      width: 100%;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #222;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+      color: #444;
+    }
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 0.5rem 0.7rem;
+      margin-bottom: 1.3rem;
+      border: 1.8px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    button {
+      cursor: pointer;
+      padding: 0.6rem 1.3rem;
+      border-radius: 5px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background-color 0.3s;
+      flex: 1;
+    }
+    button.submit {
+      background-color: #007bff;
+      color: white;
+    }
+    button.submit:hover {
+      background-color: #0056b3;
+    }
+    button.back {
+      background-color: #6c757d;
+      color: white;
+    }
+    button.back:hover {
+      background-color: #565e64;
+    }
+    button.view {
+      background-color: #28a745;
+      color: white;
+    }
+    button.view:hover {
+      background-color: #1e7e34;
+    }
+  </style>
+</head>
+<body>
+  <form id="institutionalDetailsForm">
+    <h1>Institutional Details</h1>
+    
+    <label for="applicationNo">Application No</label>
+    <input type="text" id="applicationNo" name="applicationNo" required />
+
+    <label for="academicYear">Academic Year</label>
+    <input type="text" id="academicYear" name="academicYear" placeholder="e.g. 2024-2025" required />
+
+    <label for="contactPerson">Contact Person</label>
+    <input type="text" id="contactPerson" name="contactPerson" required />
+
+    <label for="designation">Designation</label>
+    <input type="text" id="designation" name="designation" required />
+
+    <label for="location">Town / City / Village</label>
+    <input type="text" id="location" name="location" required />
+
+    <label for="totalTerCharges">Total TER Charges</label>
+    <input type="number" id="totalTerCharges" name="totalTerCharges" step="0.01" min="0" required />
+
+    <div class="button-group">
+      <button type="submit" class="submit">Submit</button>
+      <button type="button" class="back" onclick="goBack()">Back to Institutional Dashboard</button>
+      <button type="button" class="view" onclick="viewDocuments()">View Documents</button>
+    </div>
+  </form>
+
+  <script>
+    document.getElementById('institutionalDetailsForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const data = {
+        applicationNo: document.getElementById('applicationNo').value,
+        academicYear: document.getElementById('academicYear').value,
+        contactPerson: document.getElementById('contactPerson').value,
+        designation: document.getElementById('designation').value,
+        location: document.getElementById('location').value,
+        totalTerCharges: parseFloat(document.getElementById('totalTerCharges').value),
+      };
+
+      try {
+        const response = await fetch('http://localhost:5000/api/institute/submit-institutional-details', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(data)
+        });
+
+        if (!response.ok) {
+          const errorRes = await response.json();
+          throw new Error(errorRes.message || 'Submission failed');
+        }
+
+        const resData = await response.json();
+        alert(resData.message || 'Saved successfully!');
+        window.location.href = 'institutional_dashboard.html';
+
+      } catch (err) {
+        console.error('Failed to submit form:', err.message);
+        alert('Failed to submit form: ' + err.message);
+      }
+    });
+
+    function goBack() {
+      window.location.href = 'institutional_dashboard.html';
+    }
+
+    function viewDocuments() {
+      const applicationNo = document.getElementById('applicationNo').value.trim();
+      if (!applicationNo) {
+        alert('Please enter the Application No to view documents.');
+        return;
+      }
+      window.location.href = `upload.html?applicationNo=${encodeURIComponent(applicationNo)}`;
+    }
+  </script>
+</body>
+</html>

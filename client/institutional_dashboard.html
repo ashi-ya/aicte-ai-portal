@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Institutional Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      background-color: #f4f4f4;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    .delete-btn {
+      background-color: #dc3545;
+      color: white;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .delete-btn:hover {
+      background-color: #c82333;
+    }
+  </style>
+</head>
+<body>
+  <h1>Institutional Dashboard</h1>
+
+  <table id="institutionTable">
+    <thead>
+      <tr>
+        <th>Application No</th>
+        <th>Academic Year</th>
+        <th>Contact Person</th>
+        <th>Designation</th>
+        <th>Location</th>
+        <th>Total TER Charges</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Data rows will be inserted here -->
+    </tbody>
+  </table>
+
+  <script>
+    async function fetchInstitutionData() {
+      try {
+        const response = await fetch('http://localhost:5000/api/institute/institutional-details');
+        const data = await response.json();
+
+        const tableBody = document.querySelector('#institutionTable tbody');
+        tableBody.innerHTML = '';
+
+        data.forEach((item, index) => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${item.applicationNo}</td>
+            <td>${item.academicYear}</td>
+            <td>${item.contactPerson}</td>
+            <td>${item.designation}</td>
+            <td>${item.location}</td>
+            <td>${item.totalTerCharges}</td>
+            <td><button class="delete-btn" onclick="deleteRow(this)">Delete</button></td>
+          `;
+          tableBody.appendChild(row);
+        });
+
+      } catch (err) {
+        console.error('Failed to fetch data:', err.message);
+      }
+    }
+
+    function deleteRow(button) {
+      const row = button.closest('tr');
+      row.remove();
+    }
+
+    window.onload = fetchInstitutionData;
+  </script>
+</body>
+</html>

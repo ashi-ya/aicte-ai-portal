@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Institutional Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      background-color: #f0f2f5;
+    }
+
+    .sidebar {
+      width: 240px;
+      background-color: #2f4050;
+      color: white;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 2rem;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .nav button {
+      background: none;
+      border: none;
+      color: white;
+      text-align: left;
+      font-size: 1rem;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.2s ease;
+    }
+
+    .nav button:hover {
+      background-color: #1c2938;
+    }
+
+    .content {
+      flex-grow: 1;
+      padding: 2rem;
+    }
+
+    .content h1 {
+      margin-bottom: 1.5rem;
+      color: #333;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      text-align: center;
+      transition: transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div>
+      <h2>AICTE Portal</h2>
+      <div class="nav">
+        <button onclick="navigateTo('institutinol_det.html')">Add Institution</button>
+        <button onclick="navigateTo('admin_panal.html')">Admin Panel</button>
+        <button onclick="navigateTo('institution_form.html')">Application</button>
+        <button onclick="navigateTo('upload.html')">Upload Documents</button>
+      </div>
+    </div>
+    <div style="text-align: center; font-size: 0.85rem; color: #bbb;">
+      © 2025 AICTE
+    </div>
+  </div>
+
+  <div class="content">
+    <h1>Welcome to Institutional Dashboard</h1>
+    <div class="card-grid">
+      <div class="card" onclick="navigateTo('add_institution.html')">
+        <h3>Add Institution</h3>
+        <p>Fill out institution details</p>
+      </div>
+      <div class="card" onclick="navigateTo('admin_panal.html')">
+        <h3>Admin Panel</h3>
+        <p>Manage approvals & users</p>
+      </div>
+      <div class="card" onclick="navigateTo('institution_form.html')">
+        <h3>Application</h3>
+        <p>Submit application for approval</p>
+      </div>
+      <div class="card" onclick="navigateTo('upload.html')">
+        <h3>Documents</h3>
+        <p>Upload or view documents</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function navigateTo(url) {
+      window.location.href = url;
+    }
+  </script>
+</body>
+</html>

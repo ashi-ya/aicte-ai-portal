@@ -1,0 +1,55 @@
+<!-- frontend/upload.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Document</title>
+  <link rel="stylesheet" href="upload.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>📄 Upload Document</h1>
+    <form id="upload-form" enctype="multipart/form-data">
+      <label for="title">Document Title</label>
+      <input type="text" id="title" name="title" required />
+
+      <label for="file">Select File (PDF/Image)</label>
+      <input type="file" id="file" name="file" accept=".pdf, .png, .jpg, .jpeg" required />
+
+      <button type="submit">Upload</button>
+    </form>
+    <p id="message"></p>
+    <a href="dashboard.html">← Back to Dashboard</a>
+  </div>
+  <script src="upload.js"></script>
+</body>
+</html> -->
+<!-- frontend/upload.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload Document - AICTE Portal</title>
+  <link rel="stylesheet" href="upload.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📄 Upload Document for AI Verification</h1>
+    <form id="upload-form" enctype="multipart/form-data">
+      <label for="title">Document Title</label>
+      <input type="text" id="title" name="title" placeholder="e.g., Accreditation Certificate" required />
+
+      <label for="file">Choose File</label>
+      <input type="file" id="file" name="file" accept=".pdf, .jpg, .jpeg, .png" required />
+
+      <button type="submit">Upload</button>
+    </form>
+    <p id="message"></p>
+    <a href="uploaded_doc.html" class="back-link">← Back to Dashboard</a>
+  </div>
+
+  <script src="upload.js"></script>
+</body>
+</html>
